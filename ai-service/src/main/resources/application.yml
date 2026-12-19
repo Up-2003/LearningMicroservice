@@ -1,0 +1,29 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: ai-service
+  ai:
+    openai:
+      api-key: ${SPRING_AI_OPENAI_API_KEY:demo-api-key}
+      chat:
+        options:
+          model: ${SPRING_AI_MODEL:gpt-4o-mini}
+          temperature: 0.7
+
+services:
+  product:
+    url: ${PRODUCT_SERVICE_URL:http://localhost:8082}
+
+eureka:
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
